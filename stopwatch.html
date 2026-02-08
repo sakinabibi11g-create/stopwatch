@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #222;
+    color: white;
+    margin-top: 100px;
+}
+
+#display {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 5px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.start { background: green; color: white; }
+.pause { background: orange; color: white; }
+.reset { background: red; color: white; }
+</style>
+</head>
+
+<body>
+
+<h1>Stopwatch</h1>
+<div id="display">00:00:00</div>
+
+<button class="start" onclick="start()">Start</button>
+<button class="pause" onclick="pause()">Pause</button>
+<button class="reset" onclick="reset()">Reset</button>
+
+<script>
+let timer;
+let seconds = 0;
+let running = false;
+
+function updateDisplay() {
+    let hrs = Math.floor(seconds / 3600);
+    let mins = Math.floor((seconds % 3600) / 60);
+    let secs = seconds % 60;
+
+    document.getElementById("display").innerText =
+        String(hrs).padStart(2, '0') + ":" +
+        String(mins).padStart(2, '0') + ":" +
+        String(secs).padStart(2, '0');
+}
+
+function start() {
+    if (!running) {
+        running = true;
+        timer = setInterval(() => {
+            seconds++;
+            updateDisplay();
+        }, 1000);
+    }
+}
+
+function pause() {
+    running = false;
+    clearInterval(timer);
+}
+
+function reset() {
+    running = false;
+    clearInterval(timer);
+    seconds = 0;
+    updateDisplay();
+}
+</script>
+
+</body>
+</html>
